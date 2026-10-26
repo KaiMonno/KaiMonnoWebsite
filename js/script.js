@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSectionFade(reduceMotion);
   initNoise(reduceMotion);
   if (!reduceMotion) {
-    initStagger("#projects .container", ".project", 90);
+    initStagger("#projects .container", ".project", 90, 28, 0.6);
     initStagger("#skills .container", ".skills-grid li", 25);
     initStagger("#experience .container", ".timeline__item", 90);
     initStagger("#fun-facts .container", ".funfacts__photo", 90);
@@ -174,8 +174,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------- Stagger a group of children in on scroll ----------
-  function initStagger(groupSelector, childSelector, delayStep) {
+  function initStagger(groupSelector, childSelector, delayStep, distance, duration) {
     if (!("IntersectionObserver" in window)) return;
+    const dist = distance || 10;
+    const dur = duration || 0.45;
 
     document.querySelectorAll(groupSelector).forEach((group) => {
       const items = Array.from(group.querySelectorAll(childSelector));
@@ -183,10 +185,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       items.forEach((item, i) => {
         item.style.opacity = "0";
-        item.style.transform = "translateY(10px)";
-        item.style.transition = `opacity 0.45s ease ${
+        item.style.transform = `translateY(${dist}px)`;
+        item.style.transition = `opacity ${dur}s ease ${
           i * delayStep
-        }ms, transform 0.45s ease ${i * delayStep}ms`;
+        }ms, transform ${dur}s ease ${i * delayStep}ms`;
       });
 
       const observer = new IntersectionObserver(
@@ -219,9 +221,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateX = (-y * 5).toFixed(2);
-        const rotateY = (x * 5).toFixed(2);
-        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+        const rotateX = (-y * 10).toFixed(2);
+        const rotateY = (x * 10).toFixed(2);
+        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
       });
 
       card.addEventListener("mouseleave", () => {

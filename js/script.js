@@ -217,16 +217,38 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.querySelectorAll(".project").forEach((card) => {
+      let rafId = null;
+      let pending = null;
+
+      card.addEventListener("mouseenter", () => {
+        // While actively tracking the pointer, updates must be
+        // instant - the card's own CSS transition (meant for the
+        // hover-enter/leave snap) would otherwise re-trigger on every
+        // mousemove and fight itself, which is what made this feel
+        // laggy instead of responsive.
+        card.style.transition = "box-shadow 0.25s ease";
+      });
+
       card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateX = (-y * 10).toFixed(2);
-        const rotateY = (x * 10).toFixed(2);
-        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
+        pending = e;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          const rect = card.getBoundingClientRect();
+          const x = (pending.clientX - rect.left) / rect.width - 0.5;
+          const y = (pending.clientY - rect.top) / rect.height - 0.5;
+          const rotateX = (-y * 10).toFixed(2);
+          const rotateY = (x * 10).toFixed(2);
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
+        });
       });
 
       card.addEventListener("mouseleave", () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        card.style.transition = ""; // restore the full CSS transition for the snap back
         card.style.transform = "";
       });
     });

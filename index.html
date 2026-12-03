@@ -119,10 +119,11 @@
             </div>
           </div>
           <ul class="project__stack" aria-label="Technologies used">
-            <li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>Claude API</li>
+            <li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>Clerk</li><li>Neon</li><li>Claude API</li>
           </ul>
           <p class="project__desc">
-            An AI game recommender, built with a collaborator: a FastAPI/PostgreSQL backend and Next.js frontend that rank IGDB's game catalog against a user's filters (platform, genre, length via HowLongToBeat data), then generate a live, personalized "why you'll like it" explanation with Claude for each result.
+            An AI game recommender, built with a collaborator: a FastAPI/PostgreSQL backend and Next.js frontend that rank a hand-curated catalog of games enriched with IGDB and HowLongToBeat data against a user's filters (platform, genre, length), then generate a live, personalized "why you'll like it" explanation with Claude for each result.
+            Ranking is a transparent weighted formula, and the LLM only writes the explanation, so results stay explainable.
             Supports full accounts via Clerk, with saved preference defaults, a wishlist, and Steam library import (OpenID sign-in or a pasted profile URL) that automatically excludes owned and already-played games from future recommendations.
           </p>
         </article>
@@ -139,9 +140,11 @@
             <li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>Python</li><li>Claude API</li>
           </ul>
           <p class="project__desc">
-            A deal aggregator that only lists verified, no-strings-attached free offers and instant-cancel trials, with no affiliate links or hidden card traps.
-            Python scrapers run nightly via GitHub Actions: trusted sources (Epic, Steam, GOG, itch.io) publish automatically, while ambiguous leads (PR Newswire, Instagram) are routed through a Claude-based judge with deterministic guardrails before anything goes live.
-            Built on Next.js and Supabase Postgres with row-level security, Google sign-in, a crowd-sourced "report a problem" moderation flow, and an installable PWA frontend.
+            A deal aggregator that only lists verified, no-strings-attached freebies and instant-cancel trials, with no affiliate links or hidden card traps.
+            Python scrapers run nightly on GitHub Actions.
+            First-party sources (Epic, Steam, GOG, itch.io) and hand-checked trials publish automatically.
+            Posts from freebie blogs pass keyword rules and a strict brand-link match, then a Claude Haiku judge whose verdict is re-checked by deterministic guardrails: it picks the link by index, so it can't invent a URL, and only high-confidence verdicts go live.
+            Built on Next.js and Supabase Postgres with row-level security, Google and email sign-in, crowd-sourced problem reports, and an installable PWA that works offline.
           </p>
         </article>
 
@@ -158,7 +161,7 @@
           </ul>
           <p class="project__desc">
             A website-audit tool: a CLI and web app (Express API, React frontend) sharing one engine, that checks a URL for functional, SEO/metadata, and WCAG accessibility issues using Playwright and axe-core.
-            Wrote 36 automated tests (Node test runner, Supertest, Vitest) covering check logic, API routes, and the frontend, run through a GitHub Actions CI pipeline on every push.
+            Wrote 53 automated tests (Node test runner, Supertest, Vitest) covering check logic, API routes, and the frontend, run through a GitHub Actions CI pipeline on every push.
             Containerized with Docker, deployed to Render, with per-IP rate limiting and an on-demand Gemini-powered plain-English summary of audit findings.
           </p>
         </article>

@@ -54,6 +54,36 @@
   --shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.25), 0 20px 40px rgba(0, 0, 0, 0.35);
 }
 
+/* Seasonal accent colors, set on <html data-season="..."> by the
+   inline script in <head> based on the visitor's own device clock
+   (October = halloween, Sept/Nov = fall, December = christmas; no
+   override the rest of the year). Only the accent tokens shift, not
+   backgrounds/text - these already drive buttons, chips, the nav
+   underline, the scroll-progress bar, the timeline, and the project
+   accent bars via var(--accent)/var(--accent-2), so this alone
+   reaches everywhere a "brand color" shows up.
+   Specificity-tied with the dark-mode blocks above (same
+   :root[attr]-shape selectors), so source order decides - this
+   comes after both of them, which is what makes it win in both
+   light and dark mode. */
+:root[data-season="halloween"] {
+  --accent: #ff7a1a;
+  --accent-2: #7c3aed;
+  --accent-hover: #e8650a;
+}
+
+:root[data-season="fall"] {
+  --accent: #c2410c;
+  --accent-2: #92400e;
+  --accent-hover: #9a3412;
+}
+
+:root[data-season="christmas"] {
+  --accent: #dc2626;
+  --accent-2: #16a34a;
+  --accent-hover: #b91c1c;
+}
+
 * { box-sizing: border-box; }
 
 html {
@@ -129,6 +159,15 @@ header[id] {
   text-decoration: none;
   color: var(--text);
   flex-shrink: 0;
+}
+
+/* Shown only when a season matches (see initSeasonalEmoji in
+   script.js) - stays hidden (the `hidden` attribute in the markup)
+   the rest of the year. */
+.topnav__season-emoji {
+  margin-left: 3px;
+  font-size: 0.95em;
+  vertical-align: -1px;
 }
 
 .topnav__links {

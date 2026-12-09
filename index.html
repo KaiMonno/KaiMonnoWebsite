@@ -15,6 +15,22 @@
         }
       } catch (e) {}
     })();
+
+    // Seasonal accent color, based on the visitor's own device clock
+    // (there's no server here to use a fixed date). Set before first
+    // paint so the accent colors are right from the start; the nav
+    // emoji (needs the DOM) is set later in js/script.js using this
+    // same attribute.
+    (function () {
+      var month = new Date().getMonth(); // 0 = Jan ... 11 = Dec
+      var season = null;
+      if (month === 9) season = "halloween"; // October
+      else if (month === 11) season = "christmas"; // December
+      else if (month === 8 || month === 10) season = "fall"; // Sept, Nov
+      if (season) {
+        document.documentElement.setAttribute("data-season", season);
+      }
+    })();
   </script>
   <title>Kai Monno — Software Engineer</title>
   <meta name="description" content="Kai Monno — Software Engineer, Oberlin College '26. Portfolio of projects, experience, and skills." />
@@ -39,7 +55,7 @@
 
   <nav class="topnav" aria-label="Section navigation">
     <div class="container topnav__inner">
-      <a href="#top" class="topnav__brand">KM</a>
+      <a href="#top" class="topnav__brand">KM<span id="seasonEmoji" class="topnav__season-emoji" aria-hidden="true" hidden></span></a>
       <div class="topnav__links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>

@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ).matches;
 
   initThemeToggle();
+  initSeasonalEmoji();
   initScrollProgress();
   initSectionFade(reduceMotion);
   initNoise(reduceMotion);
@@ -41,6 +42,23 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("theme", next);
       } catch (e) {}
     });
+  }
+
+  // ---------- Seasonal nav emoji ----------
+  // The data-season attribute itself is already set (or not) by the
+  // inline script in <head>, before first paint. This just shows the
+  // matching emoji next to the "KM" brand mark - hidden the rest of
+  // the year.
+  function initSeasonalEmoji() {
+    const el = document.getElementById("seasonEmoji");
+    if (!el) return;
+
+    const season = document.documentElement.getAttribute("data-season");
+    const emoji = { halloween: "🎃", fall: "🍂", christmas: "🎄" }[season];
+    if (!emoji) return;
+
+    el.textContent = emoji;
+    el.hidden = false;
   }
 
   // ---------- Film-grain noise over the hero photo ----------
